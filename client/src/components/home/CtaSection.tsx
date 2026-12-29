@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom"
+
 export const CtaSection = () => {
     return (
         <>
@@ -16,9 +18,9 @@ export const CtaSection = () => {
                         <button className="px-6 py-2.5 rounded-full bg-white text-zinc-800 text-sm font-medium hover:bg-zinc-100 transition-colors cursor-pointer">
                             Sign In
                         </button>
-                        <button className="px-6 py-2.5 rounded-full border border-white/50 text-gray-50 text-sm font-medium hover:bg-white/10 transition-colors cursor-pointer">
+                        <Link to="/courses" className="px-6 py-2.5 rounded-full border border-white/50 text-gray-50 text-sm font-medium hover:bg-white/10 transition-colors cursor-pointer">
                             Explore Courses
-                        </button>
+                        </Link>
                     </div>
                 </div>
             </div>
