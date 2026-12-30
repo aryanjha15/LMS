@@ -41,7 +41,8 @@ const Courses = () => {
 
   const handleReset = ()=>{
     setSearch("");
-    setSearch("")
+    setCategory("All");
+    setSearchParams({});
   }
 
   function includes(_id: any): any {
@@ -59,7 +60,7 @@ const Courses = () => {
       {/* Filter, courses */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {/* Search */}
-        <div className="flex flex-col md:flex-row gap-3 items-stretch md:item-center justify-between mb-5 max-w-md">
+        <div className="relative flex flex-col md:flex-row gap-3 items-stretch md:item-center justify-between mb-5 max-w-md">
           <SearchIcon className="absolute left-3 top-2.5 size-4 text-secondary/45"/>
           <input type="text" value={search} onChange={(e) => setSearch(e.target.value)}
           placeholder="Search courses, instructors, topics..."
