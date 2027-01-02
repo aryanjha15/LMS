@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 import { DUMMY_COURSES, DUMMY_USER } from "../assets/assets";
 import { useEffect, useState } from "react";
 import { ChevronLeftIcon, ChevronRightIcon, ListVideoIcon, PlayIcon } from "lucide-react";
@@ -27,7 +27,6 @@ const CoursePlayer = () => {
 
   const {id} =useParams<{id: string}>()
   const [searchParams, setSearchParams] = useSearchParams()
-  const navigate = useNavigate()
   const {user} = {user: DUMMY_USER as any}
 
   const [course, setCourse] = useState<CourseData | null>(null)
@@ -43,7 +42,12 @@ const CoursePlayer = () => {
     }
 
      const fetchCourseAndProgress = async () => {
-      setCourse(DUMMY_COURSES[0])
+      const selectedCourse = DUMMY_COURSES.find((item) => item._id === id) ?? DUMMY_COURSES[0]
+      setCourse(selectedCourse)
+
+      const lectureId = searchParams.get("lecture")
+      const lectureIndex = selectedCourse.lectures.findIndex((lecture) => lecture._id === lectureId)
+      setCurrentLectureIndex(lectureIndex >= 0 ? lectureIndex : 0)
       setLoading(false)
      }
 
