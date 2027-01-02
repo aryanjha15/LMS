@@ -20,10 +20,10 @@ const CourseCurriculumList = ({courseId, lectures, isEnrolled, onPreview}:
                     <div className="size-6 rounded-full bg-secondary/5 flex
                     items-center justify-center text-xs font-medium">{index+1}</div>
                        <div>
-                        <p>{lecture.title}</p>
-                        <div>
-                            <ClockIcon className="size-3"/>
-                            <span>{lecture.duration || "5mins"}</span>
+                        <p className="text-sm font-medium text-secondary">{lecture.title}</p>
+                         <div className="flex items-center gap-1 text-xs text-secondary/60 mt-0.5">
+                             <ClockIcon className="size-3"/>
+                             <span>{lecture.duration || "10 mins"}</span>
                         </div>
                        </div>
                  </div>
